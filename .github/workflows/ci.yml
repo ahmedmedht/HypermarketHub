@@ -31,7 +31,7 @@ jobs:
       - run: dotnet list package --vulnerable --include-transitive --format json > vulnerability-report.json
       - name: Fail on known package vulnerabilities
         run: python3 -c "import json; d=json.load(open('vulnerability-report.json')); assert not any(f.get('topLevelPackages') or f.get('transitivePackages') for p in d.get('projects',[]) for f in p.get('frameworks',[])), 'Vulnerable packages detected'"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-results
