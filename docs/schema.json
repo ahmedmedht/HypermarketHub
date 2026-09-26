@@ -1,0 +1,513 @@
+{
+  "Identity": {
+    "Accounts": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "Email",
+          "type": "nvarchar(254)",
+          "nullable": false
+        },
+        {
+          "name": "DisplayName",
+          "type": "nvarchar(100)",
+          "nullable": false
+        },
+        {
+          "name": "PasswordHash",
+          "type": "nvarchar(512)",
+          "nullable": false
+        },
+        {
+          "name": "Role",
+          "type": "nvarchar(16)",
+          "nullable": false
+        },
+        {
+          "name": "Active",
+          "type": "bit",
+          "nullable": false
+        },
+        {
+          "name": "FailedAttempts",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "LockedUntil",
+          "type": "datetimeoffset",
+          "nullable": true
+        },
+        {
+          "name": "Version",
+          "type": "rowversion",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [],
+      "uniqueIndexes": [
+        {
+          "name": "IX_Accounts_Email",
+          "columns": [
+            "Email"
+          ]
+        }
+      ]
+    },
+    "SecurityEvents": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "AccountId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "Action",
+          "type": "nvarchar(80)",
+          "nullable": false
+        },
+        {
+          "name": "CreatedAt",
+          "type": "datetimeoffset",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [],
+      "uniqueIndexes": []
+    },
+    "RefreshSessions": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "AccountId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "FamilyId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "TokenHash",
+          "type": "nvarchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "ExpiresAt",
+          "type": "datetimeoffset",
+          "nullable": false
+        },
+        {
+          "name": "RevokedAt",
+          "type": "datetimeoffset",
+          "nullable": true
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [
+        {
+          "name": "FK_RefreshSessions_Accounts_AccountId",
+          "column": "AccountId",
+          "parentTable": "Accounts",
+          "parentColumn": "Id",
+          "onDelete": "NO ACTION"
+        }
+      ],
+      "uniqueIndexes": [
+        {
+          "name": "IX_RefreshSessions_TokenHash",
+          "columns": [
+            "TokenHash"
+          ]
+        }
+      ]
+    }
+  },
+  "Inventory": {
+    "Products": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "Barcode",
+          "type": "nvarchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "nvarchar(120)",
+          "nullable": false
+        },
+        {
+          "name": "Category",
+          "type": "nvarchar(80)",
+          "nullable": false
+        },
+        {
+          "name": "Price",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "Stock",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "Active",
+          "type": "bit",
+          "nullable": false
+        },
+        {
+          "name": "Version",
+          "type": "rowversion",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [],
+      "uniqueIndexes": [
+        {
+          "name": "IX_Products_Barcode",
+          "columns": [
+            "Barcode"
+          ]
+        }
+      ]
+    },
+    "Reservations": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "RequestHash",
+          "type": "nvarchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "Released",
+          "type": "bit",
+          "nullable": false
+        },
+        {
+          "name": "Finalized",
+          "type": "bit",
+          "nullable": false,
+          "default": "0"
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [],
+      "uniqueIndexes": []
+    },
+    "StockMovements": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "ProductId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "Delta",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "Reason",
+          "type": "nvarchar(240)",
+          "nullable": false
+        },
+        {
+          "name": "ActorId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "CreatedAt",
+          "type": "datetimeoffset",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [
+        {
+          "name": "FK_StockMovements_Products_ProductId",
+          "column": "ProductId",
+          "parentTable": "Products",
+          "parentColumn": "Id",
+          "onDelete": "NO ACTION"
+        }
+      ],
+      "uniqueIndexes": []
+    },
+    "ReservationLine": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "ReservationId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "ProductId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "ProductName",
+          "type": "nvarchar(120)",
+          "nullable": false
+        },
+        {
+          "name": "UnitPrice",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "Quantity",
+          "type": "int",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [
+        {
+          "name": "FK_ReservationLine_Products_ProductId",
+          "column": "ProductId",
+          "parentTable": "Products",
+          "parentColumn": "Id",
+          "onDelete": "NO ACTION"
+        },
+        {
+          "name": "FK_ReservationLine_Reservations_ReservationId",
+          "column": "ReservationId",
+          "parentTable": "Reservations",
+          "parentColumn": "Id",
+          "onDelete": "CASCADE"
+        }
+      ],
+      "uniqueIndexes": []
+    }
+  },
+  "Sales": {
+    "Orders": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "CustomerId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "IdempotencyKey",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "RequestHash",
+          "type": "nvarchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "MaximumTotal",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "Total",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "Currency",
+          "type": "nvarchar(3)",
+          "nullable": false
+        },
+        {
+          "name": "Status",
+          "type": "nvarchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "FailureReason",
+          "type": "nvarchar(240)",
+          "nullable": true
+        },
+        {
+          "name": "CreatedAt",
+          "type": "datetimeoffset",
+          "nullable": false
+        },
+        {
+          "name": "NextAttemptAt",
+          "type": "datetimeoffset",
+          "nullable": false
+        },
+        {
+          "name": "Attempts",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "Version",
+          "type": "rowversion",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [],
+      "uniqueIndexes": [
+        {
+          "name": "IX_Orders_CustomerId_IdempotencyKey",
+          "columns": [
+            "CustomerId",
+            "IdempotencyKey"
+          ]
+        }
+      ]
+    },
+    "OrderEvent": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "OrderId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "Action",
+          "type": "nvarchar(80)",
+          "nullable": false
+        },
+        {
+          "name": "CreatedAt",
+          "type": "datetimeoffset",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [
+        {
+          "name": "FK_OrderEvent_Orders_OrderId",
+          "column": "OrderId",
+          "parentTable": "Orders",
+          "parentColumn": "Id",
+          "onDelete": "CASCADE"
+        }
+      ],
+      "uniqueIndexes": []
+    },
+    "OrderLine": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "OrderId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "ProductId",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "ProductName",
+          "type": "nvarchar(120)",
+          "nullable": false
+        },
+        {
+          "name": "UnitPrice",
+          "type": "decimal(18,2)",
+          "nullable": false
+        },
+        {
+          "name": "Quantity",
+          "type": "int",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [
+        {
+          "name": "FK_OrderLine_Orders_OrderId",
+          "column": "OrderId",
+          "parentTable": "Orders",
+          "parentColumn": "Id",
+          "onDelete": "CASCADE"
+        }
+      ],
+      "uniqueIndexes": [
+        {
+          "name": "IX_OrderLine_OrderId_ProductId",
+          "columns": [
+            "OrderId",
+            "ProductId"
+          ]
+        }
+      ]
+    }
+  }
+}

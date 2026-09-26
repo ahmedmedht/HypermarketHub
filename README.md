@@ -15,7 +15,9 @@ Built as a portfolio reference implementation that you can run, test and explain
 | [Docker guide](docs/Docker-Guide.md) | Container concepts, setup and current host prerequisites |
 | [Review changes](docs/Review-Changes.md) | Changes made after the external code review |
 | [Architecture and ERD](docs/Architecture.md) | Service boundaries, database relationships and state machine |
-| [Full-size ERD](docs/ERD.svg) | Standalone scalable database diagram |
+| [Detailed ERD PDF](docs/ERD.pdf) | Four pages: overview and exact per-service schemas |
+| [Data dictionary](docs/Data-Dictionary.md) | Columns, keys, indexes and Mermaid diagrams |
+| [Test coverage map](docs/Test-Coverage-Map.md) | Unit, SQL integration and E2E behavior coverage |
 | [Runbook](docs/Runbook.md) | Local setup, Docker, troubleshooting and deployment |
 | [API reference](docs/API.md) | Routes, roles, headers and response behavior |
 | [Security](SECURITY.md) | Implemented controls, threat model and remaining risks |

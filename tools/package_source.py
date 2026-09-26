@@ -16,6 +16,16 @@ configuration=root/'.local/config.json'
 if configuration.exists():
     values=json.loads(configuration.read_text(encoding='utf-8-sig'))
     secret_values=[str(v).encode() for k,v in values.items() if 'password' in k.lower() or k=='ServiceKey']
+docker_environment=root/'.env'
+if docker_environment.exists():
+    for line in docker_environment.read_text(encoding='utf-8-sig').splitlines():
+        key, separator, value=line.partition('=')
+        if separator and ('PASSWORD' in key or key=='SERVICE_KEY') and value:
+            secret_values.append(value.encode())
+docker_demo=root/'.local/docker-demo.json'
+if docker_demo.exists():
+    values=json.loads(docker_demo.read_text(encoding='utf-8-sig'))
+    secret_values.extend(str(v).encode() for k,v in values.items() if 'password' in k.lower())
 for file in files:
     data=file.read_bytes()
     if any(secret in data for secret in secret_values):

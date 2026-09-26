@@ -410,18 +410,18 @@ Testing categories overlap: one SQL-backed HTTP test can be an integration, func
 | Category | Question answered | Implementation |
 |---|---|---|
 | Unit | Does one business rule work? | Account lockout/reset, product stock and order transitions |
-| Component/use case | Does application orchestration work with controlled dependencies? | OrderService and OrderCoordinator with small handwritten test doubles |
+| Component/use case | Does application orchestration work with controlled dependencies? | InventoryService, OrderService and OrderCoordinator with small handwritten test doubles |
 | Validation | Are missing, duplicate and out-of-range inputs rejected? | FluentValidation tests, including null nested items and field errors |
 | Property based | Does an invariant hold over many generated inputs? | FsCheck: stock conservation, exact decimal totals, bounded jitter; 300 cases per property |
 | Architecture | Do references preserve service/layer boundaries? | Assembly dependency assertions; no EF/web/Infrastructure references in Application |
 | SQL integration | Does it work on the real database engine? | Fresh SQL Server databases with actual migration scripts, transactions and rowversion |
-| Database/schema | Do database constraints provide defense in depth? | SQL check constraints, unique barcode index and finalization migration default |
+| Database/schema | Do database constraints provide defense in depth? | Constraints and three schema/ERD contract checks: every column, type, nullability, PK, FK and unique index |
 | API functional | Is the HTTP status, body and authorization correct? | WebApplicationFactory hosts with real SQL Server |
 | Contract | Do consumer requests and provider response shapes agree? | InventoryClient HTTP-handler tests plus real Inventory-host recovery test |
 | Security regression | Are identified trust boundaries enforced? | JWT issuer/audience/expiry/signature, roles, ownership, registration, lockout, replay, proxy spoofing, rate limiting, headers |
 | Concurrency | What happens when requests race? | Six reservations for one unit; duplicate idempotency keys; stale rowversion |
 | Recovery/fault injection | Can a workflow resume after a dependency committed? | Lost Sales confirmation after successful Inventory reservation; transient HTTP failure retains pending work |
-| End to end | Do three independent running processes work together? | Postman/Newman: login, stock receipt, checkout, cancellation and fulfillment |
+| End to end | Do three independent running processes work together? | 69 Postman/Newman requests: identity, catalog, stock, checkout, cancellation, fulfillment, rejection and role boundaries |
 | Smoke | Are hosts and their databases reachable? | Run-Tests -Suite Smoke checks six health endpoints |
 | Mutation | Would tests notice deliberately broken source? | Stryker mutates Account.cs and reports killed/surviving/no-coverage mutants |
 | Microbenchmark | How much time/allocation does a tiny operation need? | BenchmarkDotNet ReserveAndRestore and CalculateRetry |
@@ -468,7 +468,8 @@ $env:TEST_SQL_CONNECTION = 'Server=localhost;Integrated Security=True;Encrypt=Tr
 
 # Requires all three running APIs
 ./scripts/Run-Tests.ps1 -Suite Smoke
-npm exec --yes --package=newman@6.2.1 -- newman run postman/HypermarketHub.postman_collection.json -e .local/HypermarketHub.local.postman_environment.json --delay-request 2500
+./scripts/Run-E2E.ps1 -Profile Local
+# With an already running Docker stack: -Profile Docker
 ```
 
 SQL tests create three databases named `HH_Test_<random-guid>_<service>`, apply the committed scripts and delete those exact generated names during teardown. They do not use your HypermarketHub databases or silently fall back to EF InMemory. The SQL login needs database creation/deletion permission on a **test** instance. An interrupted process can leave test databases; inspect their exact names before any manual cleanup.
@@ -481,6 +482,10 @@ dotnet test tests/HypermarketHub.DomainTests --filter 'Category=Property'
 ```
 
 TRX results are in TestResults. Coverage XML is nested under `TestResults/Coverage/<project>/<run-id>/coverage.cobertura.xml`. Compare reports by assembly/file; do not add percentages from overlapping assemblies. There is no dishonest blanket 100% coverage claim or production readiness gate based solely on coverage.
+
+The latest verified run passed 223 .NET tests (19 domain/property, 142 unit/component and 62 SQL/HTTP) and 81 E2E assertions across 69 requests. Run-E2E waits for readiness, seeds the demo accounts and saves a sanitized summary; the raw report contains tokens and remains private. The optional GitHub E2E workflow runs Compose, but has not yet executed remotely.
+
+See [Test-Coverage-Map.md](Test-Coverage-Map.md) for workflow-level evidence and [Coverage-Summary.md](Coverage-Summary.md) for the union of measured source lines. Regenerate the summary with `python tools/summarize_coverage.py` after collecting all three suites.
 
 ## Read a test
 
@@ -511,13 +516,45 @@ try {
 
 The probe warms up once, then reports status counts, elapsed time, throughput, p50 and p95. It returns a nonzero exit code for any non-200 result. A 429 usually means the shared IP window was already consumed by previous requests; wait for a new window. Never disable production rate limits to make a benchmark look better. BenchmarkDotNet measures isolated CPU operations, while this probe also includes HTTP, JWT, serialization and SQL. Neither measures realistic retail capacity or long-term memory behavior.
 
+## 24 Workflow coverage: unit, integration and end to end
+
+Read the code: `docs/Test-Coverage-Map.md`
+
+The delivered suite covers the implemented business workflows at three levels. Unit tests isolate decisions and application ports. Integration tests execute actual SQL Server migrations and HTTP hosts. End-to-end tests call three separately running APIs and their background coordinator. There is no frontend, so browser automation would not test an implemented feature.
+
+| Area | Unit / component evidence | Real SQL / HTTP evidence | Running-process E2E evidence |
+|---|---|---|---|
+| Identity | Account lockout/reset; password and email boundaries; request validators | Register, login, me, refresh, logout; password rehash; expired tokens; replay and family isolation | Owner/Staff/Customer login; customer registration; refresh/logout and revoked refresh rejection |
+| Staff administration | Role and credential validation | Owner creates/lists/enables/disables staff; self/owner protection; missing accounts | Staff creation; customer denied staff creation/status changes |
+| Product catalog | InventoryService create/edit/get/search; normalization; validation; stale version | HTTP catalog CRUD; SQL unique barcode; search and query boundaries | Create/read/edit/search; deactivate/reactivate; duplicate barcode rejected |
+| Stock | Product invariants; InventoryService adjustment/ledger; capacity limits | Actual transaction rollback, rowversion and competing reservations | Receive stock; forbidden Customer adjustment/ledger; final stock conservation |
+| Reservations | Stable request hash; replay/mismatch; unavailable item; tombstone; release/finalize fences | Internal HTTP reserve/release/finalize; constraints, replay, concurrent stock and compensation | Exercised through Sales worker during checkout, cancellation, fulfillment and rejection |
+| Orders | Seven-state transition matrices; canonical checkout hash; ownership; malformed priced responses; decimal totals | Create/read/list/cancel/fulfill HTTP; unique idempotency key; rowversion; customer filters | Checkout/replay; foreign customer denied; cancel/fulfill; inactive, missing and insufficient products; price ceiling restoration |
+| Recovery | Coordinator transient failures, callbacks and retry jitter; terminal no-op | Lost confirmation/finalization acknowledgments; actual worker receives a synthetic HTTP 503 then retries successfully | Polls durable state transitions across independently running services |
+| Security / transport | Validator boundaries and credential policy | JWT signature/issuer/audience/expiry; roles; field errors; headers; proxy spoofing; rate limiting | Role and ownership denials; input rejection; unauthorized internal endpoint |
+| Schema / architecture | Assembly dependency rules | Three schema contract tests compare generated ERD data with SQL columns, types, nullability, PK/FK/delete actions and unique indexes | Readiness checks verify each service reaches its own database |
+
+Read `InventoryUseCaseTests`, `OrderStateTests`, `CredentialAndBoundaryTests` and `UseCaseTests` in the main test project. The SQL project contains `ApiWorkflowTests`, `PersistenceWorkflowTests`, `WorkerIntegrationTests`, `SchemaContractTests` and the existing concurrency/security regression classes.
+
+## Why several layers matter
+
+A mock store cannot prove SQL rollback. A SQL transaction test cannot prove a deployed HTTP client sends the right service key. A successful checkout cannot prove another customer's order is protected. The layers intentionally overlap on critical rules while testing different failure boundaries.
+
+## Extend a workflow
+
+For a returns feature, first define who may return which order and how much stock may be restored. Add domain transition and quantity tests, application failure tests, SQL uniqueness/concurrency tests, then a running-process return scenario. Add a new migration rather than rewriting an already applied migration. Regenerate the ERD and rerun schema contract tests. Do not use live production data as a fixture.
+
+## Scope and limits
+
+These tests cover the current backend, not every possible .NET test or future retail feature. DTO getters and framework internals do not need duplicated implementation-shaped tests. Line coverage is measured separately in [Coverage-Summary.md](Coverage-Summary.md); uncovered lines and surviving mutants remain visible. The load probe is bounded, and the mutation experiment covers Account.cs only. Remote CI, prolonged load, cloud failover and independent penetration testing have not been executed.
+
 ## Change safely
 
-Write a failing behavioral test, make the smallest fix, rerun the affected suite, then run the full relevant checks. A schema change needs a new numbered migration, test against a fresh database and a staging database at the previous version, plus a rollback/forward-fix plan. Review API changes with both consumers and providers. Keep secrets and Newman reports out of Git.
+Write a failing behavioral test, make the smallest fix, rerun the affected suite, then run the full relevant checks. A schema change needs a new numbered migration, tests against fresh and upgraded staging databases, plus a rollback/forward-fix plan. Review API changes with consumers and providers. Keep secrets and Newman reports out of Git.
 
 References: [ASP.NET Core integration testing](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0), [FsCheck](https://fscheck.github.io/FsCheck/), [Stryker.NET](https://stryker-mutator.io/docs/stryker-net/introduction/), [BenchmarkDotNet](https://benchmarkdotnet.org/articles/overview.html).
 
-## 24 Database work in a company and in the cloud
+## 25 Database work in a company and in the cloud
 
 Read the code: `docs/Database-Operations.md`
 
@@ -591,7 +628,7 @@ During an incident, capture the trace/order ID and timeline, check service and S
 
 Before release, verify secrets, private networking, TLS, database patching, backups/restore, migration rehearsal, runtime permissions, monitoring and capacity. These are concrete operations owned by the deployment team; no code template can guarantee them automatically.
 
-## 25 Docker: concepts, setup and troubleshooting
+## 26 Docker: concepts, setup and troubleshooting
 
 Read the code: `docs/Docker-Guide.md`
 

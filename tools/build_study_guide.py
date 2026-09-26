@@ -326,6 +326,7 @@ for title, file in [
     ('Review fixes, domain encapsulation and validation', 'docs/Review-Changes.md'),
     ('Validation from JSON to SQL', 'docs/Validation.md'),
     ('Testing: categories, commands and interpretation', 'docs/Testing.md'),
+    ('Workflow coverage: unit, integration and end to end', 'docs/Test-Coverage-Map.md'),
     ('Database work in a company and in the cloud', 'docs/Database-Operations.md'),
     ('Docker: concepts, setup and troubleshooting', 'docs/Docker-Guide.md')]:
     body = (ROOT/file).read_text(encoding='utf-8').split('\n', 1)[1]
@@ -345,6 +346,7 @@ def para(s,style='BodyGuide'):
     s=re.sub(r'`([^`]+)`',r'<font name="Courier">\1</font>',s)
     s=re.sub(r'\*\*([^*]+)\*\*',r'<b>\1</b>',s)
     s=re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)',r'<link href="\2" color="#116b6b">\1</link>',s)
+    s=re.sub(r'\[([^\]]+)\]\((?!https?://)[^)]+\)',r'\1',s)
     return Paragraph(s,styles[style])
 def content(body):
     result=[]
@@ -387,47 +389,6 @@ def topology():
     d.add(Line(240,214,240,199,strokeColor=colors.HexColor('#237d7b')))
     d.add(Polygon([236,203,244,203,240,196],fillColor=colors.HexColor('#237d7b'),strokeColor=None))
     d.add(String(312,230,'Authenticated inventory commands',textAnchor='middle',fontSize=9))
-    return d
-
-def erd():
-    d=Drawing(960,660)
-    groups=[(10,'IDENTITY',[
-      ('Accounts',['PK Id','UK Email','Role, Active, PasswordHash','FailedAttempts, LockedUntil','Version rowversion']),
-      ('RefreshSessions',['PK Id, FK AccountId','FamilyId, UK TokenHash','ExpiresAt, RevokedAt']),
-      ('SecurityEvents',['PK Id, AccountId (logical)','Action, CreatedAt'])]),
-      (330,'INVENTORY',[
-      ('Products',['PK Id, UK Barcode','Name, Category, Price','Stock, Active, Version']),
-      ('StockMovements',['PK Id, FK ProductId','Delta, Reason, ActorId','CreatedAt']),
-      ('Reservations',['PK Id = OrderId (logical)','RequestHash, Released','Finalized']),
-      ('ReservationLine',['PK Id, FK ReservationId','FK ProductId, ProductName','UnitPrice, Quantity'])]),
-      (650,'SALES',[
-      ('Orders',['PK Id, CustomerId (logical)','UK CustomerId + IdempotencyKey','Status, RequestHash, MaximumTotal','Total, Currency, FailureReason','Attempts, NextAttemptAt, Version']),
-      ('OrderLine',['PK Id, FK OrderId','ProductId (logical), ProductName','UnitPrice, Quantity']),
-      ('OrderEvent',['PK Id, FK OrderId','Action, CreatedAt'])])]
-    positions={}
-    for x,label,entities in groups:
-        d.add(Rect(x,15,300,630,rx=10,fillColor=colors.HexColor('#f4f7fa'),strokeColor=colors.HexColor('#bccbd7')))
-        d.add(String(x+16,620,label,fontName='Helvetica-Bold',fontSize=16,fillColor=colors.HexColor('#17354e')))
-        y=583
-        for name,fields in entities:
-            h=37+len(fields)*16
-            d.add(Rect(x+16,y-h,267,h,rx=4,fillColor=colors.white,strokeColor=colors.HexColor('#94a9ba')))
-            d.add(String(x+27,y-21,name,fontName='Helvetica-Bold',fontSize=13))
-            for j,field in enumerate(fields):d.add(String(x+27,y-44-j*16,field,fontSize=10))
-            positions[name]=(x+16,y-h,x+283,y)
-            y-=h+20
-    d.add(String(480,0,'Solid connectors = local foreign keys. Cross-service IDs are logical references.',textAnchor='middle',fontSize=11))
-    for parent,child in [('Accounts','RefreshSessions'),('Products','StockMovements'),('Reservations','ReservationLine'),('Orders','OrderLine'),('OrderLine','OrderEvent')]:
-        if parent=='OrderLine':continue
-        a=positions[parent];b=positions[child];x=a[0]+130
-        d.add(Line(x,a[1],x,b[3],strokeColor=colors.HexColor('#237d7b'),strokeWidth=1.4))
-        d.add(String(x+5,(a[1]+b[3])/2-3,'1 : N',fontSize=8))
-    # Additional relationships run beside the boxes, preserving text space.
-    for parent,child,offset in [('Products','ReservationLine',6),('Orders','OrderEvent',6)]:
-        a=positions[parent];b=positions[child];x=a[0]-offset
-        d.add(Line(a[0],a[1]+15,x,a[1]+15,strokeColor=colors.HexColor('#237d7b')))
-        d.add(Line(x,a[1]+15,x,b[3]-15,strokeColor=colors.HexColor('#237d7b')))
-        d.add(Line(x,b[3]-15,b[0],b[3]-15,strokeColor=colors.HexColor('#237d7b')))
     return d
 
 def footer(canvas,doc):
@@ -488,7 +449,7 @@ def build():
         PageBreak(),para('Entity relationship overview','ChapterGuide')])
     story.append(compact_erd())
     story.extend([Spacer(1,15),para('Accounts, RefreshSessions and SecurityEvents belong to Identity. Products, StockMovements, Reservations and ReservationLine belong to Inventory. Orders, OrderLine and OrderEvent belong to Sales.'),
-        para('The full-size editable diagram is docs/ERD.svg. docs/Architecture.md also contains Mermaid diagrams. SQL scripts define exact types and constraints; each database additionally has a SchemaVersions deployment ledger.'),
+        para('The four-page docs/ERD.pdf shows exact per-service schemas. docs/Data-Dictionary.md includes all columns and Mermaid diagrams. The generator reads SQL; schema tests compare its output with real SQL Server metadata. Each database also has a SchemaVersions deployment ledger.'),
         para('A logical reference records an ID owned by another service. It intentionally has no cross-database foreign key. Product names and prices in an order are historical snapshots.'),PageBreak()])
     for i,(title,source,body) in enumerate(chapters,1):
         story.append(para(f'{i:02d}  {title}','ChapterGuide'))
@@ -503,7 +464,9 @@ def build():
         Spacer(1,15),para('Continue with the repository'),para('README.md gives the fastest start. docs/Runbook.md covers local setup and incident diagnosis. docs/API.md documents routes. SECURITY.md records controls and limitations. docs/GitHub-and-CV.md explains a private repository and truthful portfolio wording.')])
     doc=SimpleDocTemplate(str(out/'Study-Guide.pdf'),pagesize=letter,rightMargin=48,leftMargin=48,topMargin=45,bottomMargin=48,title='HypermarketHub Backend Engineering Study Guide',author='HypermarketHub')
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
-    renderSVG.drawToFile(erd(),str(out/'ERD.svg'))
+    # The authoritative full diagrams are generated from SQL, not hand-copied.
+    from build_erd import build as build_full_erd
+    build_full_erd()
     renderSVG.drawToFile(topology(),str(out/'Architecture.svg'))
     markdown='# HypermarketHub Backend Engineering Study Guide\n\n'
     for i,(title,source,body) in enumerate(chapters,1):markdown+=f'## {i:02d} {title}\n\nRead the code: `{source}`\n\n{body}\n\n'

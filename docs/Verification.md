@@ -6,12 +6,12 @@ Revised and verified locally on Windows on 26 September 2026 using SDK 10.0.401,
 |---|---|
 | Locked restore and Release build | Passed; zero build warnings/errors |
 | Domain/property project | 19 passed; three properties each run 300 generated cases |
-| Unit/component/validation/architecture project | 45 passed |
-| SQL/schema/HTTP/security/contract project | 41 passed |
-| Total automated .NET tests | **105 passed, zero failed, zero skipped** |
-| Contract-only runner without SQL configuration | 8 passed (subset of the 105) |
-| Coverage collection | Cobertura XML produced for all three test projects |
-| Postman/Newman against three running APIs | **51 requests, 58 assertions, zero failures** |
+| Unit/component/validation/architecture project | 142 passed |
+| SQL/schema/HTTP/security/contract project | 62 passed |
+| Total automated .NET tests | **223 passed, zero failed, zero skipped** |
+| Contract-only runner without SQL configuration | 8 passed (subset of the 223) |
+| Coverage collection | Cobertura XML for three projects; union: 833/859 source lines (97.0%) |
+| Postman/Newman against three running APIs | **69 requests, 81 assertions, zero failures** |
 | Live/readiness smoke checks | Six endpoints passed |
 | Stryker 5.0.0, Account.cs scope | 66.67%; 20 killed, 8 survived, 2 no-coverage, 4 ignored; baseline threshold 60 passed |
 | BenchmarkDotNet 0.15.8 | Two ShortRun benchmarks completed with memory diagnostics |
@@ -29,9 +29,9 @@ The expanded suite found and fixed RSA provider-cache lifetime failures and lost
 
 ## Evidence locations
 
-The latest complete passing coverage run is under TestResults/Coverage/<project>/ with TRX timestamps around 13:21-13:22 local time. Earlier failed development runs are retained; select the latest complete run when reviewing evidence. Stryker reports are under tests/HypermarketHub.DomainTests/StrykerOutput/2026-09-26.13-28-14/reports/. Raw Newman output is .local/newman-revision.json and can contain credentials/tokens; it must never be committed or shared. The portable archive excludes all these private/build outputs.
+The latest complete passing coverage run is under TestResults/Coverage/<project>/ with TRX timestamps identifying the latest complete passing run. Earlier failed development runs are retained; select the latest complete run when reviewing evidence. Stryker reports are under tests/HypermarketHub.DomainTests/StrykerOutput/2026-09-26.13-28-14/reports/. Raw Newman output is .local/newman-e2e.json and can contain credentials/tokens; it must never be committed or shared. The portable archive excludes all these private/build outputs.
 
-Both English PDFs were rendered to page images for visual review. Study-Guide includes revised validation, testing, company/cloud database and Docker material. Interview-Questions contains 80 questions in 20 topic groups plus a practice plan.
+All three English PDFs were rendered to page images for visual review. Study-Guide includes revised validation, testing, company/cloud database and Docker material. Interview-Questions contains 80 questions in 20 topic groups plus a practice plan. ERD contains four pages generated from SQL. The expanded suite also validates all three schemas against real metadata and runs the actual background worker through an injected HTTP failure. See Test-Coverage-Map.md and Coverage-Summary.md for scope and measured source coverage.
 
 ## Not executed or not complete
 

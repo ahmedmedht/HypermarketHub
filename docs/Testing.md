@@ -7,18 +7,18 @@ Testing categories overlap: one SQL-backed HTTP test can be an integration, func
 | Category | Question answered | Implementation |
 |---|---|---|
 | Unit | Does one business rule work? | Account lockout/reset, product stock and order transitions |
-| Component/use case | Does application orchestration work with controlled dependencies? | OrderService and OrderCoordinator with small handwritten test doubles |
+| Component/use case | Does application orchestration work with controlled dependencies? | InventoryService, OrderService and OrderCoordinator with small handwritten test doubles |
 | Validation | Are missing, duplicate and out-of-range inputs rejected? | FluentValidation tests, including null nested items and field errors |
 | Property based | Does an invariant hold over many generated inputs? | FsCheck: stock conservation, exact decimal totals, bounded jitter; 300 cases per property |
 | Architecture | Do references preserve service/layer boundaries? | Assembly dependency assertions; no EF/web/Infrastructure references in Application |
 | SQL integration | Does it work on the real database engine? | Fresh SQL Server databases with actual migration scripts, transactions and rowversion |
-| Database/schema | Do database constraints provide defense in depth? | SQL check constraints, unique barcode index and finalization migration default |
+| Database/schema | Do database constraints provide defense in depth? | Constraints and three schema/ERD contract checks: every column, type, nullability, PK, FK and unique index |
 | API functional | Is the HTTP status, body and authorization correct? | WebApplicationFactory hosts with real SQL Server |
 | Contract | Do consumer requests and provider response shapes agree? | InventoryClient HTTP-handler tests plus real Inventory-host recovery test |
 | Security regression | Are identified trust boundaries enforced? | JWT issuer/audience/expiry/signature, roles, ownership, registration, lockout, replay, proxy spoofing, rate limiting, headers |
 | Concurrency | What happens when requests race? | Six reservations for one unit; duplicate idempotency keys; stale rowversion |
 | Recovery/fault injection | Can a workflow resume after a dependency committed? | Lost Sales confirmation after successful Inventory reservation; transient HTTP failure retains pending work |
-| End to end | Do three independent running processes work together? | Postman/Newman: login, stock receipt, checkout, cancellation and fulfillment |
+| End to end | Do three independent running processes work together? | 69 Postman/Newman requests: identity, catalog, stock, checkout, cancellation, fulfillment, rejection and role boundaries |
 | Smoke | Are hosts and their databases reachable? | Run-Tests -Suite Smoke checks six health endpoints |
 | Mutation | Would tests notice deliberately broken source? | Stryker mutates Account.cs and reports killed/surviving/no-coverage mutants |
 | Microbenchmark | How much time/allocation does a tiny operation need? | BenchmarkDotNet ReserveAndRestore and CalculateRetry |
@@ -65,7 +65,8 @@ $env:TEST_SQL_CONNECTION = 'Server=localhost;Integrated Security=True;Encrypt=Tr
 
 # Requires all three running APIs
 ./scripts/Run-Tests.ps1 -Suite Smoke
-npm exec --yes --package=newman@6.2.1 -- newman run postman/HypermarketHub.postman_collection.json -e .local/HypermarketHub.local.postman_environment.json --delay-request 2500
+./scripts/Run-E2E.ps1 -Profile Local
+# With an already running Docker stack: -Profile Docker
 ```
 
 SQL tests create three databases named `HH_Test_<random-guid>_<service>`, apply the committed scripts and delete those exact generated names during teardown. They do not use your HypermarketHub databases or silently fall back to EF InMemory. The SQL login needs database creation/deletion permission on a **test** instance. An interrupted process can leave test databases; inspect their exact names before any manual cleanup.
@@ -78,6 +79,10 @@ dotnet test tests/HypermarketHub.DomainTests --filter 'Category=Property'
 ```
 
 TRX results are in TestResults. Coverage XML is nested under `TestResults/Coverage/<project>/<run-id>/coverage.cobertura.xml`. Compare reports by assembly/file; do not add percentages from overlapping assemblies. There is no dishonest blanket 100% coverage claim or production readiness gate based solely on coverage.
+
+The latest verified run passed 223 .NET tests (19 domain/property, 142 unit/component and 62 SQL/HTTP) and 81 E2E assertions across 69 requests. Run-E2E waits for readiness, seeds the demo accounts and saves a sanitized summary; the raw report contains tokens and remains private. The optional GitHub E2E workflow runs Compose, but has not yet executed remotely.
+
+See [Test-Coverage-Map.md](Test-Coverage-Map.md) for workflow-level evidence and [Coverage-Summary.md](Coverage-Summary.md) for the union of measured source lines. Regenerate the summary with `python tools/summarize_coverage.py` after collecting all three suites.
 
 ## Read a test
 
@@ -108,8 +113,3 @@ try {
 
 The probe warms up once, then reports status counts, elapsed time, throughput, p50 and p95. It returns a nonzero exit code for any non-200 result. A 429 usually means the shared IP window was already consumed by previous requests; wait for a new window. Never disable production rate limits to make a benchmark look better. BenchmarkDotNet measures isolated CPU operations, while this probe also includes HTTP, JWT, serialization and SQL. Neither measures realistic retail capacity or long-term memory behavior.
 
-## Change safely
-
-Write a failing behavioral test, make the smallest fix, rerun the affected suite, then run the full relevant checks. A schema change needs a new numbered migration, test against a fresh database and a staging database at the previous version, plus a rollback/forward-fix plan. Review API changes with both consumers and providers. Keep secrets and Newman reports out of Git.
-
-References: [ASP.NET Core integration testing](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0), [FsCheck](https://fscheck.github.io/FsCheck/), [Stryker.NET](https://stryker-mutator.io/docs/stryker-net/introduction/), [BenchmarkDotNet](https://benchmarkdotnet.org/articles/overview.html).

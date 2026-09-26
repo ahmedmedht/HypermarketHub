@@ -31,105 +31,13 @@ The API is the composition root. It knows Infrastructure only to wire adapters i
 
 ## Physical ERD
 
-Solid relationships below are foreign keys inside one database. Accounts.Id to Orders.CustomerId, Accounts.Id to StockMovements.ActorId, Order.Id to Reservation.Id, and Products.Id to OrderLines.ProductId are logical references across services, deliberately **not** SQL foreign keys.
+The [four-page ERD PDF](ERD.pdf) contains a service overview and one detailed diagram per database. The [data dictionary](Data-Dictionary.md) lists every business column, exact SQL type, nullability, primary/foreign key and unique index, with Mermaid diagrams. Scalable versions: [Identity](ERD-Identity.svg), [Inventory](ERD-Inventory.svg), [Sales](ERD-Sales.svg), and [overview](ERD.svg).
 
-```mermaid
-erDiagram
-  Accounts ||--o{ RefreshSessions : owns
-  Products ||--o{ StockMovements : records
-  Products ||--o{ ReservationLine : reserves
-  Reservations ||--o{ ReservationLine : contains
-  Orders ||--|{ OrderLine : contains
-  Orders ||--o{ OrderEvent : records
-  Accounts {
-    uniqueidentifier Id PK
-    nvarchar Email UK
-    nvarchar DisplayName
-    nvarchar PasswordHash
-    nvarchar Role
-    bit Active
-    int FailedAttempts
-    datetimeoffset LockedUntil
-    rowversion Version
-  }
-  RefreshSessions {
-    uniqueidentifier Id PK
-    uniqueidentifier AccountId FK
-    uniqueidentifier FamilyId
-    char TokenHash UK
-    datetimeoffset ExpiresAt
-    datetimeoffset RevokedAt
-  }
-  SecurityEvents {
-    uniqueidentifier Id PK
-    uniqueidentifier AccountId
-    nvarchar Action
-    datetimeoffset CreatedAt
-  }
-  Products {
-    uniqueidentifier Id PK
-    nvarchar Barcode UK
-    nvarchar Name
-    nvarchar Category
-    decimal Price
-    int Stock
-    bit Active
-    rowversion Version
-  }
-  StockMovements {
-    uniqueidentifier Id PK
-    uniqueidentifier ProductId FK
-    int Delta
-    nvarchar Reason
-    uniqueidentifier ActorId
-    datetimeoffset CreatedAt
-  }
-  Reservations {
-    uniqueidentifier Id PK
-    char RequestHash
-    bit Released
-    bit Finalized
-  }
-  ReservationLine {
-    uniqueidentifier Id PK
-    uniqueidentifier ReservationId FK
-    uniqueidentifier ProductId FK
-    nvarchar ProductName
-    decimal UnitPrice
-    int Quantity
-  }
-  Orders {
-    uniqueidentifier Id PK
-    uniqueidentifier CustomerId
-    uniqueidentifier IdempotencyKey
-    char RequestHash
-    decimal MaximumTotal
-    decimal Total
-    char Currency
-    nvarchar Status
-    nvarchar FailureReason
-    datetimeoffset CreatedAt
-    datetimeoffset NextAttemptAt
-    int Attempts
-    rowversion Version
-  }
-  OrderLine {
-    uniqueidentifier Id PK
-    uniqueidentifier OrderId FK
-    uniqueidentifier ProductId
-    nvarchar ProductName
-    decimal UnitPrice
-    int Quantity
-  }
-  OrderEvent {
-    uniqueidentifier Id PK
-    uniqueidentifier OrderId FK
-    nvarchar Action
-    datetimeoffset CreatedAt
-  }
-```
+Run `python tools/build_erd.py` after adding a migration. The generator reads the committed SQL scripts and writes these artifacts plus `schema.json`. SchemaContractTests compare that specification with real SQL Server metadata, so a stale diagram fails verification. The parser supports this repository's SQL subset; extend it and its validation when introducing a new DDL shape.
 
-Table names reflect EF's generated migration names. Each database also contains SchemaVersions for the deployment ledger. SQL scripts are authoritative for exact SQL types, lengths and indexes; the ERD uses concise type labels. Email, barcode and refresh-token hashes are uniquely indexed. Sales has a compound unique index on CustomerId and IdempotencyKey. OrderLine has a unique OrderId/ProductId pair. SecurityEvents deliberately has no foreign key to preserve audit records if a future retention policy removes accounts.
+Solid relationships are actual SQL foreign keys inside a service. Dashed references in the overview represent IDs owned by another service and have no cross-database foreign key. SecurityEvents.AccountId is deliberately not constrained, preserving audit history if a future retention policy removes accounts. An automated stock reservation records Guid.Empty as ActorId. SQL permits zero child rows; application factories impose stronger rules, including at least one order line.
+
+Each deployed database additionally has a SchemaVersions migration ledger created by the deployment tool. It is documented separately from the business tables. SQL scripts are authoritative; exact names and lengths in the generated dictionary include RefreshSessions.TokenHash as nvarchar(64) and Orders.Currency as nvarchar(3).
 
 ## Order state machine
 

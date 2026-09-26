@@ -1,0 +1,41 @@
+name: docker-end-to-end
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate disposable development secrets
+        shell: pwsh
+        run: ./scripts/New-DockerEnvironment.ps1
+      - name: Build and start the complete stack
+        run: docker compose up --build -d
+      - name: Wait for API readiness
+        shell: bash
+        run: |
+          for attempt in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:5101/health/ready >/dev/null && curl -fsS http://127.0.0.1:5102/health/ready >/dev/null && curl -fsS http://127.0.0.1:5103/health/ready >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker compose ps -a
+          exit 1
+      - name: Execute business journeys and negative cases
+        shell: pwsh
+        run: ./scripts/Run-E2E.ps1 -Profile Docker
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sanitized-e2e-summary
+          path: .local/e2e-summary.json
+          include-hidden-files: true
+      - name: Stop ephemeral stack
+        if: always()
+        run: docker compose down

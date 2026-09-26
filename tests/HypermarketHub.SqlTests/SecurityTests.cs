@@ -92,8 +92,8 @@ public sealed class SecurityTests(SqlFixture fixture)
         if (condition == "disabled")
             account.SetActive(false, Guid.NewGuid());
         else
-        for (var i = 0; i < 5; i++)
-            account.RecordFailedLogin(DateTimeOffset.UtcNow);
+            for (var i = 0; i < 5; i++)
+                account.RecordFailedLogin(DateTimeOffset.UtcNow);
         db.Accounts.Add(account);
         await db.SaveChangesAsync();
         using var issuer = new TokenIssuer(Path.Combine(fixture.KeyDirectory, "private.pem"));

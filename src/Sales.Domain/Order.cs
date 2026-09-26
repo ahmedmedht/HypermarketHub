@@ -31,8 +31,8 @@ public sealed class Order
     {
         Guard.Against(customer == Guid.Empty || key == Guid.Empty, "Customer and idempotency key are required.");
         Guard.Against(maximumTotal <= 0 || maximumTotal > 50_000_000_000m || decimal.Round(maximumTotal, 2) != maximumTotal, "Invalid maximum total.");
-        Guard.Against(lines.Count is < 1 or > 50 || lines.Any(x => x.ProductId == Guid.Empty || x.Quantity is < 1 or > 1000), "Invalid cart.");
-        Guard.Against(lines.Select(x => x.ProductId).Distinct().Count() != lines.Count, "Duplicate products are not allowed.");
+        Guard.Against(lines is null || lines.Count is < 1 or > 50 || lines.Any(x => x is null || x.ProductId == Guid.Empty || x.Quantity is < 1 or > 1000), "Invalid cart.");
+        Guard.Against(lines!.Select(x => x.ProductId).Distinct().Count() != lines.Count, "Duplicate products are not allowed.");
         var order = new Order { CustomerId = customer, IdempotencyKey = key, RequestHash = hash, MaximumTotal = maximumTotal, Lines = lines };
         order.Record("OrderAccepted");
         return order;
@@ -40,12 +40,20 @@ public sealed class Order
     public void Confirm(IReadOnlyList<PricedItem> priced)
     {
         Guard.Against(Status != OrderStatus.Pending, "Order is not pending.", 409);
-        Guard.Against(priced.Count != Lines.Count || priced.Select(x => x.ProductId).Distinct().Count() != Lines.Count, "Invalid inventory response.", 502);
+        Guard.Against(priced is null || priced.Count != Lines.Count || priced.Any(x => x is null)
+            || priced.Select(x => x.ProductId).Distinct().Count() != Lines.Count, "Invalid inventory response.", 502);
+        // Validate the complete dependency response before changing any line.
         foreach (var line in Lines)
         {
-            var item = priced.SingleOrDefault(x => x.ProductId == line.ProductId);
-            Guard.Against(item is null || item.Quantity != line.Quantity || item.UnitPrice <= 0, "Invalid inventory response.", 502);
-            line.ProductName = item!.ProductName;
+            var item = priced!.SingleOrDefault(x => x.ProductId == line.ProductId);
+            Guard.Against(item is null || item.Quantity != line.Quantity || item.UnitPrice <= 0 || item.UnitPrice > 1_000_000
+                || decimal.Round(item.UnitPrice, 2) != item.UnitPrice || string.IsNullOrWhiteSpace(item.ProductName) || item.ProductName.Length > 120,
+                "Invalid inventory response.", 502);
+        }
+        foreach (var line in Lines)
+        {
+            var item = priced!.Single(x => x.ProductId == line.ProductId);
+            line.ProductName = item.ProductName;
             line.UnitPrice = item.UnitPrice;
         }
         Total = Lines.Sum(x => x.Quantity * x.UnitPrice);
@@ -97,8 +105,10 @@ public sealed class Order
     }
     public void RetryLater(DateTimeOffset now, double jitter)
     {
-        Attempts = Math.Min(Attempts + 1, 1_000_000);
-        NextAttemptAt = RetrySchedule.Next(Attempts, now, jitter);
+        var attempts = Math.Min(Attempts + 1, 1_000_000);
+        var next = RetrySchedule.Next(attempts, now, jitter);
+        Attempts = attempts;
+        NextAttemptAt = next;
     }
     private void Record(string action) => Events.Add(new OrderEvent { Action = action });
 }

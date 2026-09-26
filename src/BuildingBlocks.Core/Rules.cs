@@ -7,7 +7,7 @@ public sealed class RuleException(int status, string message) : Exception(messag
 
 public static class Guard
 {
-    public static void Against(bool invalid, string message, int status = 400)
+    public static void Against([System.Diagnostics.CodeAnalysis.DoesNotReturnIf(true)] bool invalid, string message, int status = 400)
     {
         if (invalid)
             throw new RuleException(status, message);

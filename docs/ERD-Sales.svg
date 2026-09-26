@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1190" height="842" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1190 842" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1190" height="842"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-842)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1190" height="842" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="50" y="784" style="font-family: Helvetica-Bold; font-size: 26px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1568) scale(1,-1)">HypermarketHub | Sales physical ERD</text>
+			<text x="50" y="758" style="font-family: Helvetica; font-size: 12px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1516) scale(1,-1)">Authoritative source: sql/Sales.*.sql | SQL integration tests verify this snapshot against the database.</text>
+			<rect x="50" y="342" width="480" height="373" rx="7" ry="0" style="stroke: rgb(56%,66%,74%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="50" y="679" width="480" height="36" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,30%); fill-rule: evenodd;"/>
+			<text x="64" y="690" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1380) scale(1,-1)">Orders</text>
+			<text x="64" y="657" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1314) scale(1,-1)">Id</text>
+			<text x="275" y="657" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1314) scale(1,-1)">uniqueidentifier NOT NULL</text>
+			<text x="470" y="657" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1314) scale(1,-1)">PK</text>
+			<text x="64" y="635" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1270) scale(1,-1)">CustomerId</text>
+			<text x="275" y="635" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1270) scale(1,-1)">uniqueidentifier NOT NULL</text>
+			<text x="470" y="635" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1270) scale(1,-1)"></text>
+			<text x="64" y="613" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1226) scale(1,-1)">IdempotencyKey</text>
+			<text x="275" y="613" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1226) scale(1,-1)">uniqueidentifier NOT NULL</text>
+			<text x="470" y="613" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1226) scale(1,-1)"></text>
+			<text x="64" y="591" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1182) scale(1,-1)">RequestHash</text>
+			<text x="275" y="591" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1182) scale(1,-1)">nvarchar(64) NOT NULL</text>
+			<text x="470" y="591" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1182) scale(1,-1)"></text>
+			<text x="64" y="569" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1138) scale(1,-1)">MaximumTotal</text>
+			<text x="275" y="569" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1138) scale(1,-1)">decimal(18,2) NOT NULL</text>
+			<text x="470" y="569" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1138) scale(1,-1)"></text>
+			<text x="64" y="547" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1094) scale(1,-1)">Total</text>
+			<text x="275" y="547" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1094) scale(1,-1)">decimal(18,2) NOT NULL</text>
+			<text x="470" y="547" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1094) scale(1,-1)"></text>
+			<text x="64" y="525" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1050) scale(1,-1)">Currency</text>
+			<text x="275" y="525" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1050) scale(1,-1)">nvarchar(3) NOT NULL</text>
+			<text x="470" y="525" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1050) scale(1,-1)"></text>
+			<text x="64" y="503" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1006) scale(1,-1)">Status</text>
+			<text x="275" y="503" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1006) scale(1,-1)">nvarchar(24) NOT NULL</text>
+			<text x="470" y="503" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1006) scale(1,-1)"></text>
+			<text x="64" y="481" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,962) scale(1,-1)">FailureReason</text>
+			<text x="275" y="481" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,962) scale(1,-1)">nvarchar(240) NULL</text>
+			<text x="470" y="481" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,962) scale(1,-1)"></text>
+			<text x="64" y="459" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,918) scale(1,-1)">CreatedAt</text>
+			<text x="275" y="459" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,918) scale(1,-1)">datetimeoffset NOT NULL</text>
+			<text x="470" y="459" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,918) scale(1,-1)"></text>
+			<text x="64" y="437" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,874) scale(1,-1)">NextAttemptAt</text>
+			<text x="275" y="437" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,874) scale(1,-1)">datetimeoffset NOT NULL</text>
+			<text x="470" y="437" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,874) scale(1,-1)"></text>
+			<text x="64" y="415" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,830) scale(1,-1)">Attempts</text>
+			<text x="275" y="415" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,830) scale(1,-1)">int NOT NULL</text>
+			<text x="470" y="415" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,830) scale(1,-1)"></text>
+			<text x="64" y="393" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,786) scale(1,-1)">Version</text>
+			<text x="275" y="393" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,786) scale(1,-1)">rowversion NOT NULL</text>
+			<text x="470" y="393" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,786) scale(1,-1)"></text>
+			<text x="64" y="356" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,712) scale(1,-1)">UNIQUE: CustomerId, IdempotencyKey</text>
+			<rect x="650" y="213" width="480" height="157" rx="7" ry="0" style="stroke: rgb(56%,66%,74%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="650" y="334" width="480" height="36" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,30%); fill-rule: evenodd;"/>
+			<text x="664" y="345" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,690) scale(1,-1)">OrderEvent</text>
+			<text x="664" y="312" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,624) scale(1,-1)">Id</text>
+			<text x="875" y="312" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,624) scale(1,-1)">uniqueidentifier NOT NULL</text>
+			<text x="1070" y="312" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,624) scale(1,-1)">PK</text>
+			<text x="664" y="290" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,580) scale(1,-1)">OrderId</text>
+			<text x="875" y="290" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,580) scale(1,-1)">uniqueidentifier NOT NULL</text>
+			<text x="1070" y="290" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,580) scale(1,-1)">FK</text>
+			<text x="664" y="268" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,536) scale(1,-1)">Action</text>
+			<text x="875" y="268" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,536) scale(1,-1)">nvarchar(80) NOT NULL</text>
+			<text x="1070" y="268" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,536) scale(1,-1)"></text>
+			<text x="664" y="246" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,492) scale(1,-1)">CreatedAt</text>
+			<text x="875" y="246" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,492) scale(1,-1)">datetimeoffset NOT NULL</text>
+			<text x="1070" y="246" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,492) scale(1,-1)"></text>
+			<rect x="650" y="496" width="480" height="219" rx="7" ry="0" style="stroke: rgb(56%,66%,74%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="650" y="679" width="480" height="36" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,30%); fill-rule: evenodd;"/>
+			<text x="664" y="690" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1380) scale(1,-1)">OrderLine</text>
+			<text x="664" y="657" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1314) scale(1,-1)">Id</text>
+			<text x="875" y="657" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1314) scale(1,-1)">uniqueidentifier NOT NULL</text>
+			<text x="1070" y="657" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1314) scale(1,-1)">PK</text>
+			<text x="664" y="635" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1270) scale(1,-1)">OrderId</text>
+			<text x="875" y="635" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1270) scale(1,-1)">uniqueidentifier NOT NULL</text>
+			<text x="1070" y="635" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1270) scale(1,-1)">FK</text>
+			<text x="664" y="613" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1226) scale(1,-1)">ProductId</text>
+			<text x="875" y="613" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1226) scale(1,-1)">uniqueidentifier NOT NULL</text>
+			<text x="1070" y="613" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1226) scale(1,-1)"></text>
+			<text x="664" y="591" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1182) scale(1,-1)">ProductName</text>
+			<text x="875" y="591" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1182) scale(1,-1)">nvarchar(120) NOT NULL</text>
+			<text x="1070" y="591" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1182) scale(1,-1)"></text>
+			<text x="664" y="569" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1138) scale(1,-1)">UnitPrice</text>
+			<text x="875" y="569" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1138) scale(1,-1)">decimal(18,2) NOT NULL</text>
+			<text x="1070" y="569" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1138) scale(1,-1)"></text>
+			<text x="664" y="547" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1094) scale(1,-1)">Quantity</text>
+			<text x="875" y="547" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,1094) scale(1,-1)">int NOT NULL</text>
+			<text x="1070" y="547" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1094) scale(1,-1)"></text>
+			<text x="664" y="510" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1020) scale(1,-1)">UNIQUE: OrderId, ProductId</text>
+			<path d="M 530,640 L 580,640 Z" style="stroke: rgb(9%,48%,47%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<path d="M 580,640 L 580,295 Z" style="stroke: rgb(9%,48%,47%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<path d="M 580,295 L 650,295 Z" style="stroke: rgb(9%,48%,47%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<polygon points="650 295, 641 299, 641 291" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,48%,47%); fill-rule: evenodd;"/>
+			<text x="584" y="303" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,606) scale(1,-1)">1 : 0..N</text>
+			<path d="M 530,640 L 580,640 Z" style="stroke: rgb(9%,48%,47%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<path d="M 580,640 L 580,640 Z" style="stroke: rgb(9%,48%,47%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<path d="M 580,640 L 650,640 Z" style="stroke: rgb(9%,48%,47%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<polygon points="650 640, 641 644, 641 636" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,48%,47%); fill-rule: evenodd;"/>
+			<text x="584" y="648" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,48%,47%); stroke:none;" transform="translate(0,1296) scale(1,-1)">1 : 0..N</text>
+			<text x="50" y="100" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,200) scale(1,-1)">OrderLine and OrderEvent have CASCADE delete to Orders. CustomerId/ProductId are logical cross-service IDs.</text>
+			<text x="50" y="82" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,164) scale(1,-1)">Orders require 1..50 lines in the application; SQL FK cardinality itself is 0..N.</text>
+			<text x="50" y="64" style="font-family: Helvetica; font-size: 11px;fill: rgb(39%,45%,53%); stroke:none;" transform="translate(0,128) scale(1,-1)">ProductName and UnitPrice are historical snapshots. Orders.CreatedAt is retained with retry timestamps.</text>
+			<text x="50" y="22" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,44) scale(1,-1)">PK primary key | FK SQL foreign key | UK single-column unique index | solid arrow: parent to child</text>
+		</g>
+	</g>
+</svg>
