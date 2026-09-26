@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="960" height="660" preserveAspectRatio="xMinYMin meet" viewBox="0 0 960 660" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="960" height="660"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-660)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="10" y="15" width="300" height="630" rx="10" ry="0" style="stroke: rgb(73%,79%,84%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="26" y="620" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1240) scale(1,-1)">IDENTITY</text>
+			<rect x="26" y="466" width="267" height="117" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="37" y="562" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1124) scale(1,-1)">Accounts</text>
+			<text x="37" y="539" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1078) scale(1,-1)">PK Id</text>
+			<text x="37" y="523" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1046) scale(1,-1)">UK Email</text>
+			<text x="37" y="507" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1014) scale(1,-1)">Role, Active, PasswordHash</text>
+			<text x="37" y="491" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,982) scale(1,-1)">FailedAttempts, LockedUntil</text>
+			<text x="37" y="475" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,950) scale(1,-1)">Version rowversion</text>
+			<rect x="26" y="361" width="267" height="85" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="37" y="425" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,850) scale(1,-1)">RefreshSessions</text>
+			<text x="37" y="402" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,804) scale(1,-1)">PK Id, FK AccountId</text>
+			<text x="37" y="386" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,772) scale(1,-1)">FamilyId, UK TokenHash</text>
+			<text x="37" y="370" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,740) scale(1,-1)">ExpiresAt, RevokedAt</text>
+			<rect x="26" y="272" width="267" height="69" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="37" y="320" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,640) scale(1,-1)">SecurityEvents</text>
+			<text x="37" y="297" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,594) scale(1,-1)">PK Id, AccountId (logical)</text>
+			<text x="37" y="281" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,562) scale(1,-1)">Action, CreatedAt</text>
+			<rect x="330" y="15" width="300" height="630" rx="10" ry="0" style="stroke: rgb(73%,79%,84%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="346" y="620" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1240) scale(1,-1)">INVENTORY</text>
+			<rect x="346" y="498" width="267" height="85" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="357" y="562" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1124) scale(1,-1)">Products</text>
+			<text x="357" y="539" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1078) scale(1,-1)">PK Id, UK Barcode</text>
+			<text x="357" y="523" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1046) scale(1,-1)">Name, Category, Price</text>
+			<text x="357" y="507" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1014) scale(1,-1)">Stock, Active, Version</text>
+			<rect x="346" y="393" width="267" height="85" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="357" y="457" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,914) scale(1,-1)">StockMovements</text>
+			<text x="357" y="434" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,868) scale(1,-1)">PK Id, FK ProductId</text>
+			<text x="357" y="418" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,836) scale(1,-1)">Delta, Reason, ActorId</text>
+			<text x="357" y="402" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,804) scale(1,-1)">CreatedAt</text>
+			<rect x="346" y="288" width="267" height="85" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="357" y="352" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,704) scale(1,-1)">Reservations</text>
+			<text x="357" y="329" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,658) scale(1,-1)">PK Id = OrderId (logical)</text>
+			<text x="357" y="313" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,626) scale(1,-1)">RequestHash, Released</text>
+			<text x="357" y="297" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,594) scale(1,-1)">Finalized</text>
+			<rect x="346" y="183" width="267" height="85" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="357" y="247" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,494) scale(1,-1)">ReservationLine</text>
+			<text x="357" y="224" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,448) scale(1,-1)">PK Id, FK ReservationId</text>
+			<text x="357" y="208" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,416) scale(1,-1)">FK ProductId, ProductName</text>
+			<text x="357" y="192" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,384) scale(1,-1)">UnitPrice, Quantity</text>
+			<rect x="650" y="15" width="300" height="630" rx="10" ry="0" style="stroke: rgb(73%,79%,84%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="666" y="620" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,20%,30%); stroke:none;" transform="translate(0,1240) scale(1,-1)">SALES</text>
+			<rect x="666" y="466" width="267" height="117" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="677" y="562" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1124) scale(1,-1)">Orders</text>
+			<text x="677" y="539" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1078) scale(1,-1)">PK Id, CustomerId (logical)</text>
+			<text x="677" y="523" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1046) scale(1,-1)">UK CustomerId + IdempotencyKey</text>
+			<text x="677" y="507" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1014) scale(1,-1)">Status, RequestHash, MaximumTotal</text>
+			<text x="677" y="491" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,982) scale(1,-1)">Total, Currency, FailureReason</text>
+			<text x="677" y="475" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,950) scale(1,-1)">Attempts, NextAttemptAt, Version</text>
+			<rect x="666" y="361" width="267" height="85" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="677" y="425" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,850) scale(1,-1)">OrderLine</text>
+			<text x="677" y="402" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,804) scale(1,-1)">PK Id, FK OrderId</text>
+			<text x="677" y="386" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,772) scale(1,-1)">ProductId (logical), ProductName</text>
+			<text x="677" y="370" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,740) scale(1,-1)">UnitPrice, Quantity</text>
+			<rect x="666" y="272" width="267" height="69" rx="4" ry="0" style="stroke: rgb(58%,66%,72%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="677" y="320" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,640) scale(1,-1)">OrderEvent</text>
+			<text x="677" y="297" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,594) scale(1,-1)">PK Id, FK OrderId</text>
+			<text x="677" y="281" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,562) scale(1,-1)">Action, CreatedAt</text>
+			<text x="306.1395" y="0" style="font-family: Times-Roman; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,0) scale(1,-1)">Solid connectors = local foreign keys. Cross-service IDs are logical references.</text>
+			<path d="M 156,466 L 156,446 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<text x="161" y="453.0" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,906) scale(1,-1)">1 : N</text>
+			<path d="M 476,498 L 476,478 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<text x="481" y="485.0" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,970) scale(1,-1)">1 : N</text>
+			<path d="M 476,288 L 476,268 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<text x="481" y="275.0" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,550) scale(1,-1)">1 : N</text>
+			<path d="M 796,466 L 796,446 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<text x="801" y="453.0" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,906) scale(1,-1)">1 : N</text>
+			<path d="M 346,513 L 340,513 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 340,513 L 340,253 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 340,253 L 346,253 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 666,481 L 660,481 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 660,481 L 660,326 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 660,326 L 666,326 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1;"/>
+		</g>
+	</g>
+</svg>

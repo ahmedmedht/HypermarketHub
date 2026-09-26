@@ -1,0 +1,13 @@
+**/bin
+**/obj
+.git
+.local
+.secrets
+.env
+artifacts
+TestResults
+**/StrykerOutput
+BenchmarkDotNet.Artifacts
+.vs
+docs/*.docx
+scaffold*.py

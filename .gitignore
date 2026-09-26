@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+.secrets/
+.local/
+.env
+*.user
+*.log
+TestResults/
+artifacts/
+**/*local.postman_environment.json
+__pycache__/
+*.pyc
+**/StrykerOutput/
+BenchmarkDotNet.Artifacts/

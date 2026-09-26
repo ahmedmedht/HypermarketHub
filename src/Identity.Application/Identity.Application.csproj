@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../BuildingBlocks.Validation/BuildingBlocks.Validation.csproj" />
+    <ProjectReference Include="../Identity.Domain/Identity.Domain.csproj" />
+  </ItemGroup>
+</Project>

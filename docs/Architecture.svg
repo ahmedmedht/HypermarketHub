@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="470" height="255" preserveAspectRatio="xMinYMin meet" viewBox="0 0 470 255" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="470" height="255"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-255)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="10" y="135" width="140" height="64" rx="7" ry="0" style="stroke: rgb(48%,59%,68%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,96%); fill-rule: evenodd;"/>
+			<text x="56.885999999999996" y="176" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,352) scale(1,-1)">Identity</text>
+			<text x="39.5045" y="155" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">Accounts and sessions</text>
+			<path d="M 80,135 L 80,93 Z" style="stroke: rgb(31%,44%,53%); stroke-linecap: butt; stroke-width: 1;"/>
+			<rect x="15" y="40" width="130" height="53" rx="4" ry="0" style="stroke: rgb(59%,65%,71%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="45.98" y="70" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,140) scale(1,-1)">Identity database</text>
+			<text x="58.6295" y="54" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,108) scale(1,-1)">SQL Server</text>
+			<rect x="170" y="135" width="140" height="64" rx="7" ry="0" style="stroke: rgb(48%,59%,68%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,96%); fill-rule: evenodd;"/>
+			<text x="210.74349999999998" y="176" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,352) scale(1,-1)">Inventory</text>
+			<text x="206.0025" y="155" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">Products and stock</text>
+			<path d="M 240,135 L 240,93 Z" style="stroke: rgb(31%,44%,53%); stroke-linecap: butt; stroke-width: 1;"/>
+			<rect x="175" y="40" width="130" height="53" rx="4" ry="0" style="stroke: rgb(59%,65%,71%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="202.095" y="70" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,140) scale(1,-1)">Inventory database</text>
+			<text x="218.6295" y="54" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,108) scale(1,-1)">SQL Server</text>
+			<rect x="330" y="135" width="140" height="64" rx="7" ry="0" style="stroke: rgb(48%,59%,68%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,96%); fill-rule: evenodd;"/>
+			<text x="383.0155" y="176" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,352) scale(1,-1)">Sales</text>
+			<text x="363.2665" y="155" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">Orders and recovery</text>
+			<path d="M 400,135 L 400,93 Z" style="stroke: rgb(31%,44%,53%); stroke-linecap: butt; stroke-width: 1;"/>
+			<rect x="335" y="40" width="130" height="53" rx="4" ry="0" style="stroke: rgb(59%,65%,71%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="370.98" y="70" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,140) scale(1,-1)">Sales database</text>
+			<text x="378.6295" y="54" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,108) scale(1,-1)">SQL Server</text>
+			<path d="M 400,214 L 240,214 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 400,199 L 400,214 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 240,214 L 240,199 Z" style="stroke: rgb(13%,49%,48%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="236 203, 244 203, 240 196" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,49%,48%); fill-rule: evenodd;"/>
+			<text x="247.75799999999998" y="230" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,460) scale(1,-1)">Authenticated inventory commands</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,6 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /src
+COPY . .
+RUN dotnet publish tools/Database -c Release -o /tools/database && dotnet publish src/Identity.Api -c Release -o /tools/identity
+RUN chmod +x /src/scripts/container-init.sh
+ENTRYPOINT ["/bin/sh", "/src/scripts/container-init.sh"]

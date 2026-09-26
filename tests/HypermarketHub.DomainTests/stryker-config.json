@@ -1,0 +1,9 @@
+{
+  "stryker-config": {
+    "project": "Identity.Domain.csproj",
+    "mutate": ["**/Account.cs"],
+    "reporters": ["progress", "html", "json"],
+    "thresholds": {"high": 90, "low": 70, "break": 60},
+    "concurrency": 2
+  }
+}
