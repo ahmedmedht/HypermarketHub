@@ -21,7 +21,7 @@ jobs:
     env:
       TEST_SQL_CONNECTION: 'Server=localhost,1433;User ID=sa;Password=CI-only!DatabasePassword927;Encrypt=True;TrustServerCertificate=True'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.401'
