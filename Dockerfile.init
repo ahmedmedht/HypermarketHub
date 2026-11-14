@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0
+FROM mcr.microsoft.com/dotnet/sdk:11.0
 WORKDIR /src
 COPY . .
 RUN dotnet publish tools/Database -c Release -o /tools/database && dotnet publish src/Identity.Api -c Release -o /tools/identity
