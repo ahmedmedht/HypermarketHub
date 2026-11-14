@@ -5,7 +5,7 @@ COPY . .
 RUN dotnet restore src/${SERVICE}.Api/${SERVICE}.Api.csproj --locked-mode
 RUN dotnet publish src/${SERVICE}.Api/${SERVICE}.Api.csproj -c Release --no-restore -o /out /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 ARG SERVICE
 ENV SERVICE_NAME=${SERVICE}
 WORKDIR /app
